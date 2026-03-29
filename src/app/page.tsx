@@ -1,4 +1,4 @@
-import { getAllTasks } from '@/lib/tasks';
+import { getTasksByStatus } from '@/lib/tasks';
 import { TaskCard } from '@/components/TaskCard';
 import { TaskStatus } from '@/types';
 
@@ -9,8 +9,6 @@ const STATUS_COLUMNS: { status: TaskStatus; label: string }[] = [
 ];
 
 export default function Home() {
-  const tasks = getAllTasks();
-
   return (
     <main className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-6xl mx-auto">
@@ -21,7 +19,7 @@ export default function Home() {
 
         <div className="grid grid-cols-3 gap-6">
           {STATUS_COLUMNS.map(({ status, label }) => {
-            const columnTasks = tasks.filter(t => t.status === status);
+            const columnTasks = getTasksByStatus(status);
             return (
               <div key={status} className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
                 <div className="flex items-center justify-between mb-4">
